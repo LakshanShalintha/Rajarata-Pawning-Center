@@ -27,6 +27,8 @@ export default function RootPage() {
               width={250}
               height={250}
               className="rounded-full shadow-lg bg-white p-2"
+              priority
+              quality={90}
             />
           </div>
 
