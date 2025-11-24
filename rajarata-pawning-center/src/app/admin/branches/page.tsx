@@ -316,10 +316,10 @@ export default function BranchesManagementPage() {
         )}
 
         {/* Header with Back Button */}
-        <div className="flex items-center gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
           <button
             onClick={() => router.push('/admin')}
-            className="bg-white/10 hover:bg-white/20 border border-yellow-300/30 rounded-xl p-3 transition-all group"
+            className="bg-white/10 hover:bg-white/20 border border-yellow-300/30 rounded-xl p-3 transition-all group self-start"
             title="Back to Admin Panel"
           >
             <svg className="w-6 h-6 text-yellow-500 group-hover:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -327,12 +327,12 @@ export default function BranchesManagementPage() {
             </svg>
           </button>
           <div className="flex-1">
-            <h1 className="text-4xl font-bold mb-2">Branches Management</h1>
-            <p className="text-amber-200">Manage your branch locations</p>
+            <h1 className="text-3xl sm:text-4xl font-bold mb-2">Branches Management</h1>
+            <p className="text-amber-200 text-sm sm:text-base">Manage your branch locations</p>
           </div>
           <button
             onClick={openAddModal}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl transition-all font-semibold shadow-lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl transition-all font-semibold shadow-lg text-sm sm:text-base w-full sm:w-auto"
           >
             + Add Branch
           </button>
@@ -524,21 +524,21 @@ export default function BranchesManagementPage() {
               {branches.map((branch, index) => (
                 <div
                   key={branch.id}
-                  className="bg-white/5 border border-yellow-300/20 rounded-lg p-4 flex items-center justify-between hover:bg-white/10 transition-colors"
+                  className="bg-white/5 border border-yellow-300/20 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between hover:bg-white/10 transition-colors"
                 >
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-yellow-300 mb-1">{branch.title}</h3>
-                    <p className="text-amber-100 mt-1">{branch.description || 'No description'}</p>
+                    <h3 className="text-lg md:text-xl font-bold text-yellow-300 mb-1">{branch.title}</h3>
+                    <p className="text-sm md:text-base text-amber-100 mt-1">{branch.description || 'No description'}</p>
                     <p className="text-amber-200/50 text-xs mt-2">
                       Order: {branch.order_index} • Created: {new Date(branch.created_at).toLocaleDateString()}
                     </p>
                   </div>
                   
-                  <div className="flex gap-2 ml-4">
+                  <div className="flex flex-col sm:flex-row gap-2 ml-0 sm:ml-4 mt-3 sm:mt-0">
                     <button
                       onClick={() => moveBranch(index, 'up')}
                       disabled={index === 0}
-                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm"
                       title="Move Up"
                     >
                       ↑
@@ -546,20 +546,20 @@ export default function BranchesManagementPage() {
                     <button
                       onClick={() => moveBranch(index, 'down')}
                       disabled={index === branches.length - 1}
-                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm"
                       title="Move Down"
                     >
                       ↓
                     </button>
                     <button
                       onClick={() => openEditModal(branch)}
-                      className="px-4 py-2 bg-green-500/80 hover:bg-green-500 text-white rounded-lg transition-colors"
+                      className="px-4 py-2 bg-green-500/80 hover:bg-green-500 text-white rounded-lg transition-colors text-sm"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDeleteBranch(branch.id, branch.title)}
-                      className="px-4 py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-lg transition-colors"
+                      className="px-4 py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-lg transition-colors text-sm"
                     >
                       Delete
                     </button>

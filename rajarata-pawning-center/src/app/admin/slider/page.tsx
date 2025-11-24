@@ -224,10 +224,10 @@ export default function SliderManagementPage() {
     <div className="min-h-screen bg-gradient-to-br from-[#1f1508] via-[#3b2f1e] to-[#2a1d0b] text-white p-4 md:p-8">
       <div className="max-w-6xl mx-auto">
         {/* Header with Back Button */}
-        <div className="mb-8 flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
           <button
             onClick={() => router.push('/admin')}
-            className="bg-white/10 hover:bg-white/20 border border-yellow-300/30 rounded-xl p-3 transition-all group"
+            className="bg-white/10 hover:bg-white/20 border border-yellow-300/30 rounded-xl p-3 transition-all group self-start"
             title="Back to Admin Panel"
           >
             <svg className="w-6 h-6 text-yellow-500 group-hover:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -235,8 +235,8 @@ export default function SliderManagementPage() {
             </svg>
           </button>
           <div className="flex-1">
-            <h1 className="text-4xl font-bold mb-2">Home Page Slider Management</h1>
-            <p className="text-amber-200">Upload and manage your slider images (Max {MAX_SLIDERS} images)</p>
+            <h1 className="text-3xl sm:text-4xl font-bold mb-2">Slider Management</h1>
+            <p className="text-amber-200 text-sm sm:text-base">Upload and manage homepage slider images</p>
           </div>
         </div>
 
@@ -610,40 +610,40 @@ export default function SliderManagementPage() {
                     </div>
 
                     {/* Reorder Buttons */}
-                    <div className="flex gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => moveSlider(index, 'up')}
                         disabled={index === 0}
-                        className="flex-1 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1"
+                        className="bg-blue-500 hover:bg-blue-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1"
                         title={index === 0 ? 'Already at top' : 'Move Up'}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                         </svg>
-                        Up
+                        <span className="hidden sm:inline">Up</span>
                       </button>
                       <button
                         onClick={() => moveSlider(index, 'down')}
                         disabled={index === sliders.length - 1}
-                        className="flex-1 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1"
+                        className="bg-blue-500 hover:bg-blue-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1"
                         title={index === sliders.length - 1 ? 'Already at bottom' : 'Move Down'}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
-                        Down
+                        <span className="hidden sm:inline">Down</span>
                       </button>
                     </div>
 
                     {/* Delete Button */}
                     <button
                       onClick={() => handleDelete(slider.id, slider.image_url)}
-                      className="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2"
+                      className="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 text-sm"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                       </svg>
-                      Delete Image
+                      <span>Delete</span>
                     </button>
                   </div>
                 </div>
