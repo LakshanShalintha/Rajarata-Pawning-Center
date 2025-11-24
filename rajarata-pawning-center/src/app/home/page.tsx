@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import { useLanguage } from '../context/LanguageContext'
 import { SliderService } from '@/lib/sliderService'
 import { BranchService } from '@/lib/branchService'
@@ -103,7 +104,14 @@ export default function HomePage() {
                   key={i}
                   className="flex flex-col items-center justify-center w-24 h-24 p-4 bg-white/10 backdrop-blur-md border border-yellow-300/30 rounded-2xl shadow-lg hover:scale-105 hover:bg-white/20 transition-transform"
                 >
-                  <img src={item.src} alt={item.label} className="w-12 h-12 mb-2 object-contain" />
+                  <Image 
+                    src={item.src} 
+                    alt={item.label} 
+                    width={48}
+                    height={48}
+                    className="mb-2 object-contain"
+                    priority={i === 0}
+                  />
                   <p className="text-sm font-semibold text-white text-center">{item.label}</p>
                 </div>
               ))}
@@ -111,7 +119,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Image Slider */}
-          <div className="w-full md:w-1/2 h-64 sm:h-80 md:h-[420px] relative mt-8 md:mt-0 rounded-2xl overflow-hidden">
+          <div className="w-full md:w-1/2 h-64 sm:h-80 md:h-[420px] relative mt-8 md:mt-0 rounded-2xl overflow-hidden bg-white/5">
             {loadingSliders ? (
               <div className="absolute inset-0 flex items-center justify-center bg-white/5 rounded-2xl">
                 <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-yellow-500"></div>
@@ -123,12 +131,22 @@ export default function HomePage() {
                   className={`absolute inset-0 transition-opacity duration-1000 rounded-2xl shadow-lg ${
                     i === index ? 'opacity-100 z-10' : 'opacity-0 z-0'
                   }`}
-                  style={{
-                    backgroundImage: `url(${slide.image_url || `/images/home-slider/${i + 1}.png`})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                  }}
-                ></div>
+                >
+                  <Image
+                    src={slide.image_url || `/images/home-slider/${i + 1}.png`}
+                    alt={`Slider ${i + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover rounded-2xl"
+                    priority={i === 0}
+                    quality={85}
+                    unoptimized={slide.image_url?.includes('supabase')}
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                    }}
+                  />
+                </div>
               ))
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-white/5 rounded-2xl">
