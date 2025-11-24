@@ -377,10 +377,10 @@ export default function NewsManagementPage() {
         )}
 
         {/* Header with Back Button */}
-        <div className="flex items-center gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
           <button
             onClick={() => router.push('/admin')}
-            className="bg-white/10 hover:bg-white/20 border border-yellow-300/30 rounded-xl p-3 transition-all group"
+            className="bg-white/10 hover:bg-white/20 border border-yellow-300/30 rounded-xl p-3 transition-all group self-start"
             title="Back to Admin Panel"
           >
             <svg className="w-6 h-6 text-yellow-500 group-hover:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -388,12 +388,12 @@ export default function NewsManagementPage() {
             </svg>
           </button>
           <div className="flex-1">
-            <h1 className="text-4xl font-bold mb-2">News Management</h1>
-            <p className="text-amber-200">Manage news and announcements</p>
+            <h1 className="text-3xl sm:text-4xl font-bold mb-2">News Management</h1>
+            <p className="text-amber-200 text-sm sm:text-base">Manage news and announcements</p>
           </div>
           <button
             onClick={openAddModal}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl transition-all font-semibold shadow-lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl transition-all font-semibold shadow-lg text-sm sm:text-base w-full sm:w-auto"
           >
             + Add News
           </button>
@@ -590,10 +590,10 @@ export default function NewsManagementPage() {
               {newsList.map((news, index) => (
                 <div
                   key={news.id}
-                  className="bg-white/5 border border-yellow-300/20 rounded-lg p-4 flex items-center justify-between hover:bg-white/10 transition-colors"
+                  className="bg-white/5 border border-yellow-300/20 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between hover:bg-white/10 transition-colors"
                 >
                   <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
+                    <div className="flex items-center gap-3 mb-2 flex-wrap">
                       <span className="bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
                         {new Date(news.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                       </span>
@@ -606,8 +606,8 @@ export default function NewsManagementPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="text-xl font-bold text-yellow-300 mb-1">{news.title}</h3>
-                    <p className="text-amber-100 mt-1">{news.description}</p>
+                    <h3 className="text-lg md:text-xl font-bold text-yellow-300 mb-1">{news.title}</h3>
+                    <p className="text-sm md:text-base text-amber-100 mt-1">{news.description}</p>
                     <div className="mt-2 pt-2 border-t border-yellow-300/10">
                       <p className="text-amber-100 text-sm">{news.title_si}</p>
                     </div>
@@ -616,11 +616,11 @@ export default function NewsManagementPage() {
                     </p>
                   </div>
                   
-                  <div className="flex gap-2 ml-4">
+                  <div className="flex flex-col sm:flex-row gap-2 ml-0 sm:ml-4 mt-3 sm:mt-0">
                     <button
                       onClick={() => handleMoveUp(news)}
                       disabled={index === 0}
-                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm"
                       title="Move Up"
                     >
                       ↑
@@ -628,20 +628,20 @@ export default function NewsManagementPage() {
                     <button
                       onClick={() => handleMoveDown(news)}
                       disabled={index === newsList.length - 1}
-                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-2 bg-blue-500/80 hover:bg-blue-500 text-white rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm"
                       title="Move Down"
                     >
                       ↓
                     </button>
                     <button
                       onClick={() => openEditModal(news)}
-                      className="px-4 py-2 bg-green-500/80 hover:bg-green-500 text-white rounded-lg transition-colors"
+                      className="px-4 py-2 bg-green-500/80 hover:bg-green-500 text-white rounded-lg transition-colors text-sm"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDeleteNews(news.id)}
-                      className="px-4 py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-lg transition-colors"
+                      className="px-4 py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-lg transition-colors text-sm"
                     >
                       Delete
                     </button>
